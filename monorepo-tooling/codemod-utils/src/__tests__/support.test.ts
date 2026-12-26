@@ -304,20 +304,20 @@ describe('supporting functions', () => {
 
 	describe('add comment before', () => {
 		it('add comment to block', () => {
-			const code = `import Button from '@atlaskit/button';`;
+			const code = `import Button from '@atlaskit/button/default/button';`;
 			const source = jscodeshift(code);
 
 			addCommentBefore(jscodeshift, source, 'hello world');
 
 			const converted = source.toSource();
 			expect(converted).toEqual(
-				`/* TODO: (from codemod) hello world */\nimport Button from '@atlaskit/button';`,
+				`/* TODO: (from codemod) hello world */\nimport Button from '@atlaskit/button/default/button';`,
 			);
 		});
 
 		it('add inline comment', () => {
 			const code = `
-      import Button from '@atlaskit/button';
+      import Button from '@atlaskit/button/default/button';
       const MyButton = (props) => {
         const a = 10;
         return (<Button {...props} />);
@@ -332,7 +332,7 @@ describe('supporting functions', () => {
 			const converted = source.toSource();
 			expect(converted).toEqual(
 				`
-      import Button from '@atlaskit/button';
+      import Button from '@atlaskit/button/default/button';
       const MyButton = (props) => {
         const /* TODO: (from codemod) defining variable a */
         a = 10;
